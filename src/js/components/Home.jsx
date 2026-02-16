@@ -1,28 +1,34 @@
-import React from "react";
+import React, { useState } from "react";
 
-//include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
-
-//create your first component
 const Home = () => {
-	return (
-		<div className="text-center">
-            
+    const [color, setColor] = useState("");
+    const colors = ["red", "yellow", "green"];
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
-		</div>
-	);
+    const handleRandomColor = () => {
+
+        const coloresDisponibles = colors.filter(colorEvaluado => colorEvaluado	 !== color);
+        const randomIndex = Math.floor(Math.random() * coloresDisponibles.length);
+        setColor(coloresDisponibles[randomIndex]);
+    };
+
+    return (
+        <div className="d-flex flex-column align-items-center justify-content-center gap-1 vh-100">
+            <div className="bg-dark d-flex flex-column align-items-center justify-content-around gap-3" style={{width: "150px", height: "400px"}}>
+                <div className={`rounded-circle p-5 border border-danger ${color === "red" ? "bg-danger" : ""}`} 
+                     role="button" onClick={() => setColor("red")}></div>
+                
+                <div className={`rounded-circle p-5 border border-warning ${color === "yellow" ? "bg-warning" : ""}`} 
+                     role="button" onClick={() => setColor("yellow")}></div>
+                
+                <div className={`rounded-circle p-5 border border-success ${color === "green" ? "bg-success" : ""}`} 
+                     role="button" onClick={() => setColor("green")}></div>
+            </div>
+            
+            <button className="mt-3" onClick={handleRandomColor}>
+                Change Color
+            </button>
+        </div>
+    );
 };
 
 export default Home;
